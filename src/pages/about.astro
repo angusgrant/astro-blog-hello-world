@@ -1,4 +1,15 @@
 ---
+const pageTitle = "About Me";
+const identity = {
+  firstName: "Angus",
+  country: "United Kingdom",
+  occupation: "Software Engineer",
+  hobbies: ["tennis", "running", "cooking", "travelling"],
+};
+const skills = ["Astro", "HTML", "CSS", "JavaScript", "React", "Node.js", "Docker"];
+const happy = true;
+const finished = false;
+const goal = 3;
 
 ---
 
@@ -8,15 +19,26 @@
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>{pageTitle}</title>
 	</head>
 	<body>
         <a href="/">Home</a>
         <a href="/about/">About</a>
         <a href="/blog/">Blog</a>
 
-<h1>About Me</h1>
-<h2>... and my new Astro site!</h2>
+<h1>{pageTitle}</h1>
+<p>My name is {identity.firstName} and I live in {identity.country}. I work as a {identity.occupation} and my hobbies are {identity.hobbies.join(", ")}.</p>
+
+<p>My skills are: </p>
+<ul>
+    {skills.map((skill) => (
+        <li>{skill}</li>
+    ))}
+</ul>   
+
+<p>I am {happy ? "happy" : "not happy"}.</p>
+<p>I have {finished ? "finished" : "not finished"} my goal is to complete in {goal} days.</p>
+
 
 	</body>
 </html>
